@@ -4,6 +4,8 @@ set -euo pipefail
 
 export SAFE_SIZE=16G
 
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+
 # -----------------------------------------------------------------------------
 # Print formatted section header
 # Arguments:
@@ -25,7 +27,7 @@ function run_benchmark() {
     local test_file="$2"
     
     print_section_header "$fs_description"
-    bash ./bench.sh "$test_file"
+    bash "$SCRIPT_DIR"/test_single_partition.sh "$test_file"
 }
 
 # -----------------------------------------------------------------------------
